@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Engineering Decision Support System</title>
+
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>IEDSS Pro</h2>
+<button onclick="showSection('dashboard')">Dashboard</button>
+<button onclick="showSection('inventory')">Inventarios</button>
+<button onclick="showSection('finance')">Finanzas</button>
+<button onclick="showSection('statistics')">Estadística</button>
+<button onclick="showSection('quality')">Control Calidad</button>
+<button onclick="toggleDark()">Modo Oscuro</button>
+</div>
+
+<div class="main">
+
+<header>
+<h1>Sistema de Soporte a Decisiones - Ingeniería Industrial</h1>
+</header>
+
+<section id="dashboard" class="section active">
+<div class="cards">
+<div class="card"><h3>EOQ</h3><p id="kpiEOQ">0</p></div>
+<div class="card"><h3>VAN</h3><p id="kpiVAN">0</p></div>
+<div class="card"><h3>TIR (%)</h3><p id="kpiTIR">0</p></div>
+</div>
+</section>
+
+<section id="inventory" class="section">
+<h2>Gestión de Inventarios</h2>
+<input type="number" id="D" placeholder="Demanda anual">
+<input type="number" id="S" placeholder="Costo ordenar">
+<input type="number" id="H" placeholder="Costo mantener">
+<button onclick="calcularEOQ()">Calcular EOQ</button>
+<p id="resultadoEOQ"></p>
+</section>
+
+<section id="finance" class="section">
+<h2>Evaluación Financiera</h2>
+<input type="number" id="inversion" placeholder="Inversión inicial">
+<input type="number" id="tasa" placeholder="Tasa descuento (%)">
+<input type="text" id="flujos" placeholder="1000,2000,3000">
+<button onclick="calcularFinanzas()">Calcular VAN y TIR</button>
+<p id="resultadoFinanzas"></p>
+</section>
+
+<section id="statistics" class="section">
+<h2>Estadística Aplicada</h2>
+<input type="text" id="datos" placeholder="5,8,10,12">
+<button onclick="calcularEstadistica()">Calcular</button>
+<p id="resultadoStats"></p>
+<canvas id="grafico"></canvas>
+</section>
+
+<section id="quality" class="section">
+<h2>Control de Calidad</h2>
+<input type="number" id="mediaProceso" placeholder="Media proceso">
+<input type="number" id="desviacionProceso" placeholder="Desviación estándar">
+<input type="number" id="LSL" placeholder="Límite inferior">
+<input type="number" id="USL" placeholder="Límite superior">
+<button onclick="calcularCalidad()">Calcular Cp y Cpk</button>
+<p id="resultadoCalidad"></p>
+</section>
+
+</div>
+
+<script src="ui.js"></script>
+<script src="inventory.js"></script>
+<script src="finance.js"></script>
+<script src="statistics.js"></script>
+<script src="quality.js"></script>
+<script src="theme.js"></script>
+
+</body>
+</html>

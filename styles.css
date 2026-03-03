@@ -1,0 +1,93 @@
+body {
+margin: 0;
+font-family: 'Segoe UI', sans-serif;
+display: flex;
+background: #f4f6f9;
+transition: 0.3s;
+}
+
+.sidebar {
+width: 240px;
+background: #111827;
+color: white;
+height: 100vh;
+padding: 20px;
+}
+
+.sidebar button {
+display: block;
+width: 100%;
+margin: 10px 0;
+padding: 10px;
+background: #1f2937;
+color: white;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+}
+
+.sidebar button:hover {
+background: #2563eb;
+}
+
+.main {
+flex: 1;
+}
+
+header {
+background: white;
+padding: 20px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.section {
+display: none;
+padding: 30px;
+}
+
+.section.active {
+display: block;
+}
+
+.cards {
+display: flex;
+gap: 20px;
+}
+
+.card {
+background: white;
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+flex: 1;
+text-align: center;
+}
+
+input {
+padding: 10px;
+margin: 5px;
+}
+
+button {
+padding: 10px 15px;
+background: #2563eb;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+button:hover {
+background: #1d4ed8;
+}
+
+.dark {
+background: #121212;
+color: white;
+}
+
+.dark header,
+.dark .card {
+background: #1e1e1e;
+color: white;
+}
